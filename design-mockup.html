@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JTBD Web — Design Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --indigo:   #6366F1;
+    --violet:   #8B5CF6;
+    --dark:     #1E1B4B;
+    --darker:   #0F0D2E;
+    --gold:     #F59E0B;
+    --gold-lt:  #FCD34D;
+    --white:    #FFFFFF;
+    --muted:    rgba(255,255,255,0.65);
+    --radius:   16px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--darker); color: var(--white); }
+
+  /* ── SECTION LABELS (mockup helper) ── */
+  .section-label {
+    position: absolute; top: 12px; left: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); opacity: 0.7;
+    z-index: 10;
+  }
+
+  /* ═══════════════════════════════════════
+     SECTION 1 — HERO
+  ═══════════════════════════════════════ */
+  #s1 {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 60%, #7C3AED 100%);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Navbar */
+  .navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 72px;
+    position: relative; z-index: 5;
+  }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--white); }
+  .logo span { color: var(--gold); }
+  .nav-link {
+    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.8);
+    text-decoration: none; letter-spacing: 0.3px;
+    padding: 8px 20px; border: 1px solid rgba(255,255,255,0.2); border-radius: 99px;
+    transition: all .2s;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.1); }
+
+  /* Hero content — centered low */
+  .hero-body {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    text-align: center;
+    padding: 0 40px 80px;
+    position: relative; z-index: 5;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3); border-radius: 99px;
+    padding: 6px 16px; margin-bottom: 28px;
+  }
+  .hero-h1 {
+    font-size: clamp(48px, 7vw, 88px); font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px; color: var(--white);
+    max-width: 800px; margin-bottom: 24px;
+  }
+  .hero-h1 em { font-style: normal; color: var(--gold-lt); }
+  .hero-sub {
+    font-size: 18px; font-weight: 400; color: var(--muted);
+    max-width: 520px; line-height: 1.6; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--darker);
+    font-size: 16px; font-weight: 700; letter-spacing: -0.3px;
+    padding: 16px 36px; border-radius: 99px;
+    border: none; cursor: pointer; text-decoration: none;
+    box-shadow: 0 0 40px rgba(245,158,11,0.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(245,158,11,0.6); }
+  .hero-arrow { font-size: 20px; }
+
+  /* Abstract node decoration */
+  .nodes {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden;
+  }
+  .node {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .node-line {
+    position: absolute; background: rgba(255,255,255,0.05);
+    transform-origin: 0 50%;
+  }
+  .n1 { width: 320px; height: 320px; top: -80px; right: -60px; }
+  .n2 { width: 180px; height: 180px; top: 20%; right: 18%; }
+  .n3 { width: 80px; height: 80px; top: 35%; right: 24%; background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.3); }
+  .n4 { width: 240px; height: 240px; bottom: 10%; left: -80px; }
+  .n5 { width: 100px; height: 100px; top: 15%; left: 10%; }
+  .n6 { width: 50px; height: 50px; top: 45%; left: 22%; background: rgba(245,158,11,0.1); }
+
+  /* ═══════════════════════════════════════
+     SECTION 2 — JTBD NEDİR?
+  ═══════════════════════════════════════ */
+  #s2 {
+    position: relative;
+    background: var(--dark);
+    padding: 100px 72px;
+    overflow: hidden;
+  }
+  .s2-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%);
+  }
+  .s2-bg-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+  .s2-bg-2 { width: 400px; height: 400px; bottom: -150px; left: -100px; }
+
+  .section-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-h2 {
+    font-size: clamp(32px, 4vw, 52px); font-weight: 800; line-height: 1.1;
+    letter-spacing: -1.5px; color: var(--white); margin-bottom: 64px;
+    max-width: 560px;
+  }
+
+  .cards-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    position: relative; z-index: 2;
+  }
+  .glass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    backdrop-filter: blur(12px);
+    transition: border-color .2s, background .2s;
+  }
+  .glass-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(245,158,11,0.3); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 24px;
+  }
+  .card-title {
+    font-size: 20px; font-weight: 700; color: var(--white);
+    letter-spacing: -0.5px; margin-bottom: 12px; line-height: 1.2;
+  }
+  .card-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ═══════════════════════════════════════
+     SECTION 3 — 5 ADIM
+  ═══════════════════════════════════════ */
+  #s3 {
+    position: relative;
+    background: linear-gradient(160deg, #0F0D2E 0%, #1a1850 50%, #0F0D2E 100%);
+    padding: 100px 72px;
+    overflow: hidden;
+  }
+  .s3-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    position: relative; z-index: 2;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 28px 22px 24px;
+    position: relative; overflow: hidden;
+    transition: background .2s, transform .2s;
+  }
+  .step-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-4px); }
+  .step-card.active {
+    background: rgba(245,158,11,0.08);
+    border-color: var(--gold); border-left-color: var(--gold);
+    box-shadow: 0 0 30px rgba(245,158,11,0.1);
+  }
+  .step-num {
+    font-size: 48px; font-weight: 800; line-height: 1;
+    color: rgba(245,158,11,0.15); margin-bottom: 16px;
+    letter-spacing: -2px;
+  }
+  .step-card.active .step-num { color: rgba(245,158,11,0.4); }
+  .step-name {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--gold); margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ═══════════════════════════════════════
+     SECTION 4 — CTA KAPANIŞ
+  ═══════════════════════════════════════ */
+  #s4 {
+    position: relative;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--indigo) 50%, #4338CA 100%);
+    padding: 120px 72px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.15), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-body { position: relative; z-index: 2; max-width: 640px; }
+  .cta-h2 {
+    font-size: clamp(36px, 5vw, 68px); font-weight: 800;
+    letter-spacing: -2px; line-height: 1.05; color: var(--white);
+    margin-bottom: 20px;
+  }
+  .cta-h2 span { color: var(--gold-lt); }
+  .cta-sub { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 44px; line-height: 1.6; }
+  .cta-btn-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--darker);
+    font-size: 18px; font-weight: 800; letter-spacing: -0.3px;
+    padding: 18px 44px; border-radius: 99px;
+    text-decoration: none; box-shadow: 0 0 60px rgba(245,158,11,0.5);
+    transition: transform .2s;
+  }
+  .cta-btn-big:hover { transform: scale(1.04); }
+  .cta-form-ghost {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 480px; height: 120px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px 20px 0 0; pointer-events: none; overflow: hidden;
+  }
+  .cta-form-ghost::after {
+    content: ''; position: absolute; top: 20px; left: 24px; right: 24px; height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ═══════════════════════════════════════
+     SECTION 5 — ANALYZER FORM
+  ═══════════════════════════════════════ */
+  #s5 {
+    position: relative;
+    background: var(--darker);
+    padding: 80px 72px;
+    min-height: 100vh;
+    display: flex; align-items: center;
+  }
+  .analyzer-grid {
+    display: grid; grid-template-columns: 1fr 380px; gap: 48px;
+    width: 100%; max-width: 1100px; margin: 0 auto;
+  }
+  .form-card {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 48px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .form-title {
+    font-size: 32px; font-weight: 800; letter-spacing: -1px;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .form-sub { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+  .field { margin-bottom: 24px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .field input, .field textarea {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 14px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; color: var(--white);
+    outline: none; resize: none;
+    transition: border-color .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .field input:focus, .field textarea:focus { border-color: rgba(245,158,11,0.5); }
+  .field textarea { height: 110px; }
+  .submit-btn {
+    width: 100%; padding: 16px;
+    background: var(--gold); color: var(--darker);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px; font-weight: 700;
+    border: none; border-radius: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 0 30px rgba(245,158,11,0.3);
+    transition: transform .2s;
+  }
+  .submit-btn:hover { transform: translateY(-1px); }
+
+  /* Step sidebar */
+  .step-sidebar {
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 12px; padding: 32px 0;
+  }
+  .sidebar-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .sidebar-step {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background .2s;
+  }
+  .sidebar-step.done { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.15); }
+  .sidebar-step.active { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.3); }
+  .step-dot {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+  }
+  .sidebar-step.done .step-dot { background: rgba(245,158,11,0.2); border-color: var(--gold); color: var(--gold); }
+  .sidebar-step.active .step-dot { background: var(--gold); color: var(--darker); border-color: var(--gold); }
+  .step-info { display: flex; flex-direction: column; gap: 2px; }
+  .step-info strong { font-size: 13px; font-weight: 700; color: var(--white); }
+  .step-info span { font-size: 12px; color: var(--muted); }
+  .sidebar-step.active .step-info strong { color: var(--gold-lt); }
+
+  /* ═══════════════════════════════════════
+     SECTION 6 — JOB MAP TABLOSU
+  ═══════════════════════════════════════ */
+  #s6 {
+    background: #0A0818;
+    padding: 80px 72px;
+    min-height: 100vh;
+  }
+  .result-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .result-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: var(--white); }
+  .result-meta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 99px; padding: 6px 14px; color: var(--muted);
+  }
+  .meta-pill span { color: var(--gold); }
+  .new-btn {
+    font-size: 13px; font-weight: 600; color: var(--gold);
+    background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25);
+    padding: 10px 20px; border-radius: 99px; cursor: pointer;
+    text-decoration: none; transition: background .2s;
+    white-space: nowrap;
+  }
+  .new-btn:hover { background: rgba(245,158,11,0.18); }
+
+  .job-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+  .job-table thead th {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); padding: 0 20px 12px; text-align: left;
+  }
+  .job-table thead th:first-child { padding-left: 0; }
+  .job-row td {
+    background: rgba(255,255,255,0.03);
+    padding: 18px 20px; vertical-align: top;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .job-row td:first-child {
+    border-left: 3px solid var(--row-color);
+    border-radius: 12px 0 0 12px; padding-left: 20px;
+  }
+  .job-row td:last-child { border-radius: 0 12px 12px 0; padding-right: 24px; }
+  .phase-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--row-color); background: rgba(255,255,255,0.04);
+    border: 1px solid var(--row-color-soft); border-radius: 6px;
+    padding: 4px 10px; white-space: nowrap;
+  }
+  .phase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--row-color); }
+  .big-job { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.4; }
+  .little-jobs { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .little-jobs li {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .little-jobs li::before {
+    content: '›'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* Phase colors */
+  .p1 { --row-color: #818CF8; --row-color-soft: rgba(129,140,248,0.15); }
+  .p2 { --row-color: #A78BFA; --row-color-soft: rgba(167,139,250,0.15); }
+  .p3 { --row-color: #C084FC; --row-color-soft: rgba(192,132,252,0.15); }
+  .p4 { --row-color: #E879F9; --row-color-soft: rgba(232,121,249,0.15); }
+  .p5 { --row-color: #F59E0B; --row-color-soft: rgba(245,158,11,0.15); }
+  .p6 { --row-color: #34D399; --row-color-soft: rgba(52,211,153,0.15); }
+  .p7 { --row-color: #60A5FA; --row-color-soft: rgba(96,165,250,0.15); }
+  .p8 { --row-color: #F87171; --row-color-soft: rgba(248,113,113,0.15); }
+
+  /* ── FOOTER BAND ── */
+  .footer-band {
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 72px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-size: 16px; font-weight: 700; color: var(--muted); }
+  .footer-logo span { color: var(--gold); }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+  /* ── SECTION DIVIDER LABEL ── */
+  .divider {
+    background: rgba(245,158,11,0.06); border-top: 1px solid rgba(245,158,11,0.12);
+    border-bottom: 1px solid rgba(245,158,11,0.12);
+    padding: 10px 72px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,158,11,0.5); display: flex; align-items: center; gap: 12px;
+  }
+  .divider::before { content: ''; flex: 1; height: 1px; background: rgba(245,158,11,0.1); }
+  .divider::after { content: ''; flex: 1; height: 1px; background: rgba(245,158,11,0.1); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════ -->
+<div class="divider">Section 1 of 6 — Landing: Hero</div>
+<section id="s1">
+  <div class="nodes">
+    <div class="node n1"></div>
+    <div class="node n2"></div>
+    <div class="node n3"></div>
+    <div class="node n4"></div>
+    <div class="node n5"></div>
+    <div class="node n6"></div>
+  </div>
+  <nav class="navbar">
+    <div class="logo">JTBD<span>.</span></div>
+    <a href="#s5" class="nav-link">Analiz Başlat →</a>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-tag">⚡ Jobs To Be Done Metodolojisi</div>
+    <h1 class="hero-h1">İşinizin <em>Haritasını</em><br>Çıkarın</h1>
+    <p class="hero-sub">JTBD metodolojisiyle gizli fırsatları keşfedin. Rolünüzü girin, dakikalar içinde iş haritanız hazır.</p>
+    <a href="#s5" class="hero-cta">Analiz Başlat <span class="hero-arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 2 — JTBD NEDİR?
+═══════════════════════════════════ -->
+<div class="divider">Section 2 of 6 — Landing: JTBD Nedir?</div>
+<section id="s2">
+  <div class="s2-bg-circle s2-bg-1"></div>
+  <div class="s2-bg-circle s2-bg-2"></div>
+  <div class="section-eyebrow">Metodoloji</div>
+  <h2 class="section-h2">Jobs To Be Done<br>Nedir?</h2>
+  <div class="cards-3">
+    <div class="glass-card">
+      <div class="card-icon">💡</div>
+      <div class="card-title">İnsanlar ürün değil, sonuç satın alır</div>
+      <p class="card-desc">Müşteriler bir ürünü özelliği için değil, belirli bir durumda ilerleme sağlamak için "kiralar". JTBD bu motivasyonu ortaya çıkarır.</p>
+    </div>
+    <div class="glass-card">
+      <div class="card-icon">🗺️</div>
+      <div class="card-title">Her işin bir haritası vardır</div>
+      <p class="card-desc">Her görev 8 evrensel aşamadan geçer: tanımla, bul, hazırla, onayla, yürüt, izle, düzenle, tamamla. Bu harita her sektörde geçerlidir.</p>
+    </div>
+    <div class="glass-card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Fırsatlar gizlidir, biz buluruz</div>
+      <p class="card-desc">Fırsatlar önem × tatminsizlik kesişiminde yatar. YZ bu formülü saniyeler içinde hesaplar ve en yüksek puanlı alanları öne çıkarır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 3 — 5 ADIM
+═══════════════════════════════════ -->
+<div class="divider">Section 3 of 6 — Landing: 5 Adım Süreci</div>
+<section id="s3">
+  <div class="s3-header">
+    <div>
+      <div class="section-eyebrow">Süreç</div>
+      <h2 class="section-h2" style="margin-bottom:0">JTBD Süreci —<br>5 Adım</h2>
+    </div>
+    <p style="font-size:14px;color:var(--muted);max-width:240px;text-align:right;line-height:1.6">Mosaic JTBD Toolkit v2.1'e dayalı metodoloji</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card active">
+      <div class="step-num">01</div>
+      <div class="step-name">Scope</div>
+      <div class="step-desc">Ana işi tanımla, çalışma kapsamını belirle, aktörleri ve seviyelerini haritala.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-name">Map</div>
+      <div class="step-desc">8 evrensel aşamada Big Job ve Little Job hiyerarşisini oluştur.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-name">Investigate</div>
+      <div class="step-desc">Görüşmeler ve anketlerle gizli ihtiyaçları ortaya çıkar.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-name">Pinpoint</div>
+      <div class="step-desc">Fırsat skoru hesapla: OPP = Önem + (10 – Tatmin).</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">05</div>
+      <div class="step-name">Innovate</div>
+      <div class="step-desc">Yüksek puanlı alanlarda çözüm tasarla ve inovasyon yap.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 4 — CTA KAPANIŞ
+═══════════════════════════════════ -->
+<div class="divider">Section 4 of 6 — Landing: CTA Kapanış</div>
+<section id="s4">
+  <div class="cta-glow"></div>
+  <div class="cta-body">
+    <div class="section-eyebrow" style="margin-bottom:20px">Hazır mısınız?</div>
+    <h2 class="cta-h2">Analizinizi<br><span>Şimdi</span> Başlatın</h2>
+    <p class="cta-sub">Rolünüzü ve sektörünüzü girin. Claude YZ dakikalar içinde 8 aşamalı iş haritanızı oluşturur.</p>
+    <a href="#s5" class="cta-btn-big">Başla <span>→</span></a>
+  </div>
+  <div class="cta-form-ghost"></div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 5 — ANALYZER FORM
+═══════════════════════════════════ -->
+<div class="divider">Section 5 of 6 — Analyzer: Giriş Formu</div>
+<section id="s5">
+  <div class="analyzer-grid">
+    <div class="form-card">
+      <div class="form-title">JTBD Analizi</div>
+      <div class="form-sub">Rol ve hedeflerinizi girin, yapay zeka iş haritanızı oluştursun.</div>
+      <div class="field">
+        <label>Rolünüz</label>
+        <input type="text" placeholder="örn. Pazarlama Müdürü" />
+      </div>
+      <div class="field">
+        <label>Sektör</label>
+        <input type="text" placeholder="örn. SaaS / Teknoloji" />
+      </div>
+      <div class="field">
+        <label>Ana Hedef</label>
+        <textarea placeholder="Ne yapmaya çalışıyorsunuz? Hangi işi tamamlamak istiyorsunuz?"></textarea>
+      </div>
+      <button class="submit-btn">Analiz Et <span>→</span></button>
+    </div>
+    <div class="step-sidebar">
+      <div class="sidebar-title">Süreç</div>
+      <div class="sidebar-step done">
+        <div class="step-dot">✓</div>
+        <div class="step-info"><strong>1. Scope</strong><span>İşi tanımla</span></div>
+      </div>
+      <div class="sidebar-step active">
+        <div class="step-dot">2</div>
+        <div class="step-info"><strong>2. Map</strong><span>Haritayı çıkar</span></div>
+      </div>
+      <div class="sidebar-step">
+        <div class="step-dot">3</div>
+        <div class="step-info"><strong>3. Investigate</strong><span>İhtiyaçları araştır</span></div>
+      </div>
+      <div class="sidebar-step">
+        <div class="step-dot">4</div>
+        <div class="step-info"><strong>4. Pinpoint</strong><span>Fırsatları bul</span></div>
+      </div>
+      <div class="sidebar-step">
+        <div class="step-dot">5</div>
+        <div class="step-info"><strong>5. Innovate</strong><span>İnovasyon yap</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 6 — JOB MAP TABLOSU
+═══════════════════════════════════ -->
+<div class="divider">Section 6 of 6 — Analyzer: İş Haritası Sonucu</div>
+<section id="s6">
+  <div class="result-header">
+    <div>
+      <div class="result-title">İş Haritanız</div>
+      <div class="result-meta" style="margin-top:10px">
+        <div class="meta-pill">Rol: <span>Pazarlama Müdürü</span></div>
+        <div class="meta-pill">Sektör: <span>SaaS / Teknoloji</span></div>
+        <div class="meta-pill">Ana İş: <span>Sosyal medya içeriğini yönet</span></div>
+      </div>
+    </div>
+    <a href="#s5" class="new-btn">+ Yeni Analiz</a>
+  </div>
+  <table class="job-table">
+    <thead>
+      <tr>
+        <th style="width:130px">Faz</th>
+        <th style="width:260px">Big Job</th>
+        <th>Little Jobs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="job-row p1">
+        <td><div class="phase-badge"><span class="phase-dot"></span>DEFINE</div></td>
+        <td><div class="big-job">İçerik stratejisini belirle</div></td>
+        <td><ul class="little-jobs"><li>Hedef kitleyi analiz et</li><li>Rakip içerik stratejilerini incele</li><li>KPI ve başarı metriklerini tanımla</li></ul></td>
+      </tr>
+      <tr class="job-row p2">
+        <td><div class="phase-badge"><span class="phase-dot"></span>LOCATE</div></td>
+        <td><div class="big-job">Mevcut içerikleri ve kaynakları topla</div></td>
+        <td><ul class="little-jobs"><li>İçerik arşivini tara ve kategorize et</li><li>Performans verilerini çek</li><li>Kullanılabilir asset'leri listele</li></ul></td>
+      </tr>
+      <tr class="job-row p3">
+        <td><div class="phase-badge"><span class="phase-dot"></span>PREPARE</div></td>
+        <td><div class="big-job">İçerik takvimi ve şablonları hazırla</div></td>
+        <td><ul class="little-jobs"><li>Aylık/haftalık içerik takvimi oluştur</li><li>Platform bazlı şablonlar tasarla</li><li>Onay sürecini ve iş akışını kur</li></ul></td>
+      </tr>
+      <tr class="job-row p4">
+        <td><div class="phase-badge"><span class="phase-dot"></span>CONFIRM</div></td>
+        <td><div class="big-job">Strateji ve bütçeyi onayla</div></td>
+        <td><ul class="little-jobs"><li>Yönetimle stratejiyi gözden geçir</li><li>Bütçeyi netleştir ve onayı al</li><li>Paydaşları bilgilendir</li></ul></td>
+      </tr>
+      <tr class="job-row p5">
+        <td><div class="phase-badge"><span class="phase-dot"></span>EXECUTE</div></td>
+        <td><div class="big-job">İçerikleri üret ve yayınla</div></td>
+        <td><ul class="little-jobs"><li>Metin ve görsel içerik üret</li><li>Planlanan zamanda yayınla</li><li>Toplulukla etkileşime gir</li></ul></td>
+      </tr>
+      <tr class="job-row p6">
+        <td><div class="phase-badge"><span class="phase-dot"></span>MONITOR</div></td>
+        <td><div class="big-job">Performansı izle ve raporla</div></td>
+        <td><ul class="little-jobs"><li>Analitik verileri takip et</li><li>Etkileşim ve ulaşım ölç</li><li>Haftalık özet raporu hazırla</li></ul></td>
+      </tr>
+      <tr class="job-row p7">
+        <td><div class="phase-badge"><span class="phase-dot"></span>MODIFY</div></td>
+        <td><div class="big-job">Stratejiyi güncelle ve optimize et</div></td>
+        <td><ul class="little-jobs"><li>Düşük performanslı içerikleri revize et</li><li>A/B testleri yürüt</li><li>Trende göre içerik açısını ayarla</li></ul></td>
+      </tr>
+      <tr class="job-row p8">
+        <td><div class="phase-badge"><span class="phase-dot"></span>CONCLUDE</div></td>
+        <td><div class="big-job">Dönem raporunu hazırla</div></td>
+        <td><ul class="little-jobs"><li>Dönem performans özeti yaz</li><li>Öğrenilenleri belgele</li><li>Sonraki dönem için öneriler sun</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="footer-band">
+  <div class="footer-logo">JTBD<span>.</span></div>
+  <div class="footer-note">DESIGN MOCKUP — v1.0 — 2026</div>
+</div>
+
+</body>
+</html>

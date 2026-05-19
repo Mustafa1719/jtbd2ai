@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo:       #6366F1;
+  --color-violet:       #8B5CF6;
+  --color-jtbd-dark:    #1E1B4B;
+  --color-jtbd-darker:  #0F0D2E;
+  --color-jtbd-darkest: #0A0818;
+  --color-gold:         #F59E0B;
+  --color-gold-lt:      #FCD34D;
+  --font-sans: 'Space Grotesk', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #0F0D2E;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 8px;
+}
